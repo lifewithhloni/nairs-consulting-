@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Naires Consulting - site-v01 stylesheet
+   Naires Consulting - site-v03 stylesheet
    Direction A "Measured clarity" (Gate 2 approved 2026-12-05).
    Plain CSS, no build step, no external requests.
    Contents:
@@ -821,6 +821,11 @@ main:focus { outline: none; }
   margin: 0 0 var(--s1);
 }
 .footer-nav ul { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 1024px) {
+  /* Hidden "Pages" label: links are 44 px touch targets with centred text, so pull the
+     list up by half the difference to align "Home" with the next column's heading (QA site-v02 #24). */
+  .footer-nav ul { margin-top: calc((1.6rem - 44px) / 2); }
+}
 .footer-nav a,
 .footer-contact a {
   display: inline-flex;

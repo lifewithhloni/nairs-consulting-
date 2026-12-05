@@ -1,4 +1,4 @@
-# Naires Consulting website: site-v02 (development build)
+# Naires Consulting website: site-v03 (development build)
 
 **Status:** Development build for QA re-review (Gate 3). It has not been approved for delivery or publishing (Gate 4). Do not deploy.
 
@@ -7,7 +7,7 @@
 - `03-STRATEGY/2026-12-05_sitemap-and-ui-specification_v01.md`
 - `04-WORKING-FILES/2026-12-05_content-outline-and-copy-deck_v01.md` (all visible copy)
 
-**v02 changes:** fixes from `05-QA/2026-12-05_qa-report_site-v01_v01.md`. See "Changes from site-v01" at the end.
+**v03 changes:** fixes from `05-QA/2026-12-05_qa-report_site-v02_v01.md`; v02 changes from `05-QA/2026-12-05_qa-report_site-v01_v01.md`. See the change tables at the end.
 
 **Stack:**
 - Static HTML, one CSS file and one small vanilla JavaScript file.
@@ -56,7 +56,7 @@ Then open http://localhost:8000/. This only serves files on your own computer an
 ## Files
 
 ```
-site-v02/
+site-v03/
   index.html  about.html  services.html  contact.html  privacy-policy.html  404.html
   README.md
   assets/css/styles.css
@@ -194,3 +194,11 @@ To find them all, search for `data-tbc`. There are two kinds:
 | 16 | This "Pages and features" section was added. The confirmation list now includes the trading-name spelling and the final logo. |
 | 17 | The CSS font comment is corrected. |
 | 21 | `matchMedia` is guarded in `main.js`. |
+
+## Changes from site-v02 (QA report site-v02, 2026-12-05)
+
+| QA # | Change | Files |
+|---|---|---|
+| 25 | Error summary is no longer a live region (`role="group"` instead of `role="alert"`); it is announced when it takes focus on submit. After a failed submit it is rebuilt only when the set of errors changes, so typing does not re-announce it. | `contact.html`, `assets/js/main.js` |
+| 23 | Version labels in file headers updated to site-v03. | `assets/css/styles.css`, `assets/js/main.js` |
+| 24 | Footer page links pulled up by half the touch-target difference so "Home" lines up with the "Contact" heading at 1024 px and above (measured equal in the browser). | `assets/css/styles.css` |

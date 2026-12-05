@@ -1,4 +1,4 @@
-/* Naires Consulting - site-v01 behaviour.
+/* Naires Consulting - site-v03 behaviour.
    Vanilla JavaScript, no libraries, no external requests, no cookies or storage.
    1. Progressive enhancement flag (.js on <html>)
    2. Mobile menu (disclosure)
@@ -151,7 +151,14 @@
   }
 
   // Builds the error summary list. Focus moves to it only on submit.
+  // The summary is not a live region: it is announced when it takes focus on
+  // submit, and later updates while typing are silent (QA site-v02 #25).
+  var summaryKey = "";
+  function keyOf(errors) {
+    return errors.map(function (e) { return e.id + "|" + e.message; }).join("||");
+  }
   function showSummary(errors, moveFocus) {
+    summaryKey = keyOf(errors);
     summaryList.innerHTML = "";
     errors.forEach(function (e) {
       var li = document.createElement("li");
@@ -183,11 +190,13 @@
       var err = document.getElementById(rule.name + "-error");
       if (el && err && !err.hidden) current.push({ id: el.id, message: err.querySelector(".msg").textContent });
     });
-    if (current.length) showSummary(current, false);
-    else hideSummary();
+    if (!current.length) { hideSummary(); return; }
+    // Rebuild only when the set of errors has changed.
+    if (keyOf(current) !== summaryKey) showSummary(current, false);
   }
 
   function hideSummary() {
+    summaryKey = "";
     summary.hidden = true;
     summaryList.innerHTML = "";
   }
