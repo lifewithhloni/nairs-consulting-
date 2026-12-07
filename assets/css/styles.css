@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Naires Consulting - site-v03 stylesheet
+   Naires Consulting - site-v05 stylesheet
    Direction A "Measured clarity" (Gate 2 approved 2026-12-05).
    Plain CSS, no build step, no external requests.
    Contents:
@@ -431,15 +431,28 @@ main:focus { outline: none; }
   .hero { padding-block: var(--s7) var(--s7); }
 }
 .hero-text { grid-column: 1 / -1; }
-.hero-graphic { grid-column: 1 / -1; color: var(--navy); }
-.hero-graphic svg { width: 100%; height: auto; max-height: 160px; }
 .hero h1 { max-width: 22ch; }
 .hero .lead { margin-top: var(--s3); }
 @media (min-width: 1024px) {
-  .hero .grid-12 { align-items: center; }
-  .hero-text { grid-column: 1 / span 7; }
-  .hero-graphic { grid-column: 8 / span 5; }
-  .hero-graphic svg { max-height: none; }
+  .hero-text { grid-column: 1 / span 9; }
+}
+/* Hero photo: a band below the text (never behind it), full container width.
+   <picture> serves a panoramic crop from 1024 px and a taller crop below that. */
+.hero-media { grid-column: 1 / -1; }
+
+/* Photos (owner-supplied, site-v04). Width and height attributes reserve space. */
+.hero-media img,
+.page-media img,
+.teaser-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  border-radius: 0;
+}
+.page-media { padding-bottom: var(--s6); }
+@media (min-width: 1024px) {
+  .page-media { padding-bottom: var(--s7); }
 }
 
 /* Line graphics (hero and accents) */
@@ -489,8 +502,11 @@ main:focus { outline: none; }
 
 /* About teaser */
 .about-teaser .prose { max-width: 60ch; }
+.about-teaser .teaser-media { grid-column: 1 / -1; }
 @media (min-width: 1024px) {
-  .about-teaser .teaser-body { grid-column: 1 / span 7; }
+  .about-teaser .grid-12 { align-items: center; }
+  .about-teaser .teaser-body { grid-column: 1 / span 5; }
+  .about-teaser .teaser-media { grid-column: 7 / span 6; }
 }
 
 /* Contact band (the one navy field per page) */

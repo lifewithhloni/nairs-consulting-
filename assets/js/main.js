@@ -1,4 +1,4 @@
-/* Naires Consulting - site-v03 behaviour.
+/* Naires Consulting - site-v05 behaviour.
    Vanilla JavaScript, no libraries, no external requests, no cookies or storage.
    1. Progressive enhancement flag (.js on <html>)
    2. Mobile menu (disclosure)
