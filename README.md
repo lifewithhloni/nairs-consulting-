@@ -1,11 +1,13 @@
-# Naires Consulting website: site-v05 (development build)
+# Naires Consulting website: site-v06 (development build)
 
-**Status:** Development build. site-v03 passed Gate 3 internal QA; site-v04 added owner-supplied photographs; site-v05 removes the About photo (owner decision 2026-12-07) and needs QA re-review. It has not been approved for delivery or publishing (Gate 4). Do not deploy.
+**Status:** Development build. site-v03 passed Gate 3 internal QA; site-v04 added owner-supplied photographs; site-v05 removed the About photo (owner decision 2026-12-07) and passed Gate 3; site-v06 is a layout redesign at the owner's instruction (2026-12-07) and needs QA re-review. It has not been approved for delivery or publishing (Gate 4). Do not deploy.
 
 **Built:** 2026-12-05 by the Web Developer (LM Media Solutions), from the Gate 2 approved documents (Direction A and all 13 recommended defaults):
 - `03-STRATEGY/2026-12-05_positioning-and-creative-direction_v01.md`
 - `03-STRATEGY/2026-12-05_sitemap-and-ui-specification_v01.md`
 - `04-WORKING-FILES/2026-12-05_content-outline-and-copy-deck_v01.md` (all visible copy)
+
+**v06 changes:** layout redesign following the owner's reference (owner instruction in chat, 2026-12-07), as set out in `03-STRATEGY/2026-12-07_redesign-brief_reference-layout_v01.md`. Only the layout patterns are taken; the palette, type, copy and images are Naires' own. New hero image 05. At the owner's instruction, rounded cards and pill buttons replace the Gate 2 rule of 0 to 4 px corners. See "Changes from site-v05" at the end.
 
 **v04 changes:** four owner-supplied images added (owner instruction in chat, 2026-12-05: "use these images on this website wherever u see fit"). This changes the Gate 2 imagery direction, which previously had no photography; the change is recorded in `PROJECT-LOG.md` (2026-12-05) and the About image was removed in site-v05 by owner decision (2026-12-07). See "Changes from site-v03" at the end.
 
@@ -35,9 +37,9 @@ Then open http://localhost:8000/. This only serves files on your own computer an
 
 | Page | Content | Features |
 |---|---|---|
-| Home (`index.html`) | Hero with the three-service H1; services overview 01/02/03; About teaser; contact band | Hero photo band below the text (image 02, cropped to remove its baked-in logo panel; loaded eagerly). Photo beside the About teaser (image 04). No block placeholders (facts only). Phone call is the primary action. Each service links to its section on the Services page. Hero entrance animation finishes in under 800 ms. |
-| About (`about.html`) | Introduction; "What we do" links; "Our background" (4 placeholders); "Company details" for procurement (4 placeholder rows); contact band | Photo band after the introduction (image 01). Placeholders are grouped so they are easy to find and fill. |
-| Services (`services.html`) | Jump links; three anchored sections (`#project-management`, `#engineering`, `#organisational-change-management`); contact band | Photo band under the page header (image 03). Each section has a general overview, a "Typical scope" placeholder, a call button and an enquiry link. Each section can later become its own page without a redesign. |
+| Home (`index.html`) | Hero with the three-service H1; services overview 01/02/03; About teaser; contact band | Full-bleed hero with image 05. The H1, supporting line, "See our services" button and "Call us" block sit on a navy overlay; white text was measured at 4.5:1 or more on every pixel behind it. Below 1024 px: the navy text block comes first, then image 05 cropped to the people. "What we do" chip and three service cards (white, teal tint, navy). About section: a collage of image 02 (logo panel cropped out), a "Three services" card and image 04, plus the approved About copy, button and call block. No block placeholders (facts only). Phone call is the primary action. Each service links to its section on the Services page. Hero entrance animation finishes in under 800 ms. |
+| About (`about.html`) | Introduction; "What we do" links; "Our background" (4 placeholders); "Company details" for procurement (4 placeholder rows); contact band | Compact navy page header. No photo (owner decision 2026-12-07). Placeholders are grouped so they are easy to find and fill. |
+| Services (`services.html`) | Jump links; three anchored sections (`#project-management`, `#engineering`, `#organisational-change-management`); contact band | Compact navy page header with jump links; photo band under it (image 03). Each section has a general overview, a "Typical scope" placeholder, a call button and an enquiry link. Each section can later become its own page without a redesign. |
 | Contact (`contact.html`) | Large phone link and call button; contact details list (4 placeholders); enquiry form `#enquiry` | The form is not connected: a notice sits before the fields and is repeated above the button. Validation, error summary and inline errors all work. It never sends (see below). |
 | Privacy Policy (`privacy-policy.html`) | Draft banner; "Last updated" placeholder; contents list; 9 sections; link back to Contact | Plain-language draft with no compliance claim and no invented contact. Unconfirmed practices are shown as placeholders. |
 | 404 (`404.html`) | "Page not found" message; links to Home, Services and Contact | Uses root-relative paths for hosting. |
@@ -58,7 +60,7 @@ Then open http://localhost:8000/. This only serves files on your own computer an
 ## Files
 
 ```
-site-v05/
+site-v06/
   index.html  about.html  services.html  contact.html  privacy-policy.html  404.html
   README.md
   assets/css/styles.css
@@ -69,7 +71,7 @@ site-v05/
   assets/img/naires-consulting-logo-footer-2x.png   footer, 406 x 224
   assets/img/favicon-32.png                         "nc" mark cropped from the PNG, on a white square
   assets/img/apple-touch-icon.png                   same, 180 x 180
-  assets/img/photos/*.webp                          12 responsive photo files (see "Photos" below)
+  assets/img/photos/*.webp                          12 responsive photo files, all in use (see "Photos" below)
   assets/fonts/*.woff2                              Manrope 600/700, Source Sans 3 400/400 italic/600
   assets/fonts/OFL-manrope.txt                      SIL Open Font Licence 1.1, Manrope
   assets/fonts/OFL-source-sans-3.txt                SIL Open Font Licence 1.1, Source Sans 3
@@ -86,9 +88,11 @@ The four owner-supplied images (1672 x 941 WebP working copies in `04-WORKING-FI
 
 | Page | Image | Crop (left, top, right, bottom) | Files |
 |---|---|---|---|
-| Home hero, from 1024 px | 02 open pit at sunset | (0, 150, 1672, 672), 1672 x 522 | `hero-open-pit-wide-1024/1600.webp` |
-| Home hero, below 1024 px | 02 open pit at sunset | (560, 40, 1672, 672), 1112 x 632 | `hero-open-pit-640/1024.webp` |
-| Home About teaser | 04 office meeting, hi-vis | none (full frame) | `home-team-discussion-640/1024/1600.webp` |
+| Home hero, from 1024 px (site-v06) | 05 office meeting, city view | none (full frame, 1672 x 941); shown with `object-fit: cover`, anchored right | `hero-office-city-wide-1024/1600.webp` |
+| Home hero, below 1024 px (site-v06) | 05 office meeting, city view | (480, 60, 1672, 941), 1192 x 881 | `hero-office-city-640/1024.webp` |
+| Home About collage, large image (site-v06) | 02 open pit at sunset | (560, 40, 1672, 672), 1112 x 632 | `hero-open-pit-640/1024.webp` |
+| Home About collage, small image (site-v06) | 04 office meeting, hi-vis | none (full frame); shown with `object-fit: cover` | `home-team-discussion-640/1024/1600.webp` |
+| Not used in site-v06 | 02 panoramic crop (0, 150, 1672, 672) | — | `hero-open-pit-wide-1024/1600.webp` removed from site-v06 by the Ops Lead (no page referenced them) |
 | About | Not used from site-v05 (owner decision 2026-12-07: it sat above the "Leadership and team" placeholder and implied an unconfirmed team) | — | — |
 | Services, under the page header | 03 processing plant, drawings | (0, 90, 1672, 926), 2:1 | `services-processing-plant-640/1024/1600.webp` |
 
@@ -174,7 +178,8 @@ To find them all, search for `data-tbc`. There are two kinds:
 5. That 072 619 9779 is the right number and is South African (linked as `tel:+27726199779`).
 6. The Privacy Policy as a whole, including that the website is operated for Naires Consulting. It is a draft, makes no compliance claim, and has its own draft banner.
 7. Approval of the four supplied images. They appear to be AI-generated illustrations: the people are not identified Naires staff, and they show the Naires logo on screens and hard hats. Confirm Naires is comfortable that visitors may read them as its own team, offices and projects, and confirm usage rights.
-8. The domain, the host and who publishes. These are needed before the canonical URL, `og:url`, a share image and `sitemap.xml` can be added.
+8. Approval of image 05 (the home page hero), including usage rights and consent. It appears to be AI-generated: one person wears what looks like a yellow tape measure as a belt. The people are not identified Naires staff. The window shows a recognisable city skyline with a tall communications tower, which may lead visitors to assume where the firm is based. That location is unconfirmed, and the alt text does not name it.
+9. The domain, the host and who publishes. These are needed before the canonical URL, `og:url`, a share image and `sitemap.xml` can be added.
 
 ## Before any publishing step (owner approval required)
 
@@ -244,4 +249,28 @@ To find them all, search for `data-tbc`. There are two kinds:
 | QA #29 | Accepted: the hero photo band places the services overview below the fold at 1366 x 768. | — |
 | Labels | Version labels updated to site-v05. | `assets/css/styles.css`, `assets/js/main.js`, `assets/fonts/README.md`, `README.md` |
 
-**Reproducing the photos:** site-v05 photos = the output of `04-WORKING-FILES/2026-12-05_image-derivation_v01.py` (which targeted site-v04) with the changes in `04-WORKING-FILES/2026-12-07_site-v05-changes_v01.py` applied (About files removed, teaser 1600 px file added). Re-running the v01 script alone does not reproduce site-v05.
+**Image 05 (site-v06):**
+- It is made by `04-WORKING-FILES/2026-12-07_image-derivation_v02.py`, which writes only into `site-v06/assets/img/photos/`. The script only crops and downscales (LANCZOS, WebP quality 78).
+- The source has a navy gradient on its left third. The page adds a CSS navy overlay: 78% opacity under the text column, fading to clear further right.
+- With that overlay, white hero text keeps at least 4.5:1 contrast. Measured in headless Microsoft Edge on 2026-12-07: the page was rendered once with the hero text hidden (background only) and once with the text boxes filled in a marker colour; the brightest background pixel under any text box gave the worst case. Lowest white-text contrast: 8.30:1 at 1024 px, 8.86:1 at 1366 px, 8.88:1 at 1600 px. The teal-light accent ("for mining companies"): 7.24:1, 7.52:1 and 7.19:1. The measurement covers the H1, supporting line and call block text; the "See our services" button has its own solid background (navy on teal-light, 8.28:1).
+
+**Reproducing the photos:** site-v05 photos = the output of `04-WORKING-FILES/2026-12-05_image-derivation_v01.py` (which targeted site-v04) with the changes in `04-WORKING-FILES/2026-12-07_site-v05-changes_v01.py` applied (About files removed, teaser 1600 px file added). Re-running the v01 script alone does not reproduce site-v05. **site-v06** photos are the site-v05 files (copied with the site) plus the four image 05 files from `04-WORKING-FILES/2026-12-07_image-derivation_v02.py`.
+
+## Changes from site-v05 (owner instruction, 2026-12-07)
+
+**Brief:** `03-STRATEGY/2026-12-07_redesign-brief_reference-layout_v01.md`. Only the reference's layout patterns are used. No statistics, ratings, names, emails, social links, stars, check marks or emoji-style glyphs were added.
+
+| Change | Files |
+|---|---|
+| New hero image 05, as a full-frame version and a crop focused on the people (crop and downscale only). | `assets/img/photos/hero-office-city-*.webp` (4 files), `04-WORKING-FILES/2026-12-07_image-derivation_v02.py` |
+| Navy utility bar on every page with "Consulting for mining companies" and the phone number (`tel:` link). The tagline is hidden below 400 px. | all six pages, `assets/css/styles.css` |
+| Pill buttons everywhere, plus a new teal-light "accent" button with navy text (8.28:1). | `assets/css/styles.css` |
+| **Home hero:** full-bleed image 05 under a navy overlay. It carries the approved H1 with "for mining companies." in teal-light, the supporting line, a "See our services" button and a "Call us" block (teal icon circle, label and number in one `tel:` link). The hero eyebrow was dropped because the same text now sits in the utility bar. Below 1024 px: navy text block, then the people crop. | `index.html`, `assets/css/styles.css` |
+| **Home services:** "What we do" chip, with the approved sentence "We work with mining companies across three disciplines." as the H2. Three cards (white, teal tint, navy) with the approved summaries and links, 12 px corners. | `index.html`, `assets/css/styles.css` |
+| **Home About:** collage of image 02 (large), a "Three services" card with the service names as chips, and image 04. Beside it: "About" chip, the approved heading and copy, an "About Naires Consulting" button and a "Call us" block. | `index.html`, `assets/css/styles.css` |
+| Compact navy page headers on About, Services, Contact and Privacy. The Privacy page header now holds only the H1; the draft banner and the policy follow below it. | `privacy-policy.html`, `assets/css/styles.css` |
+| Rounded photos and enquiry panel (12 px). | `assets/css/styles.css` |
+| Naires-must-confirm list: item 8 added (image 05 approval, rights and consent; possible location implied by the skyline). | `README.md` |
+| Version labels updated to site-v06. | `assets/css/styles.css`, `assets/js/main.js`, `assets/fonts/README.md`, `README.md` |
+
+**Unchanged:** all approved copy, placeholders, form behaviour, `noindex`, the footer credit, `tel:` links, focus styles, 44 px targets, reduced motion and the no-JavaScript fallback.

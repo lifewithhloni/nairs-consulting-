@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Naires Consulting - site-v05 stylesheet
-   Direction A "Measured clarity" (Gate 2 approved 2026-12-05).
+   Naires Consulting - site-v06 stylesheet
+   Direction A "Measured clarity" (Gate 2 approved 2026-12-05), varied by the
+   redesign brief 03-STRATEGY/2026-12-07_redesign-brief_reference-layout_v01.md
+   (owner instruction 2026-12-07; see section 13).
    Plain CSS, no build step, no external requests.
    Contents:
      1. Fonts (self-hosted; files listed in assets/fonts/README.md)
@@ -15,6 +17,7 @@
     10. Page-specific: services, about, contact form, privacy, 404
     11. Footer
     12. Motion (hero entrance, reveals) and reduced motion
+    13. site-v06 redesign (reference layout, owner instruction 2026-12-07)
    ========================================================================== */
 
 /* 1. Fonts ---------------------------------------------------------------
@@ -891,8 +894,8 @@ main:focus { outline: none; }
 
 /* 12. Motion ------------------------------------------------------------- */
 /* Hero entrance: pure CSS, ends in the visible state even if JavaScript fails.
-   Text: 400 ms each, staggered 0/80/160/240 ms (ends at 640 ms).
-   Graphic: navy strokes 200-600 ms, teal segment 560-760 ms. Total under 800 ms. */
+   Text: 400 ms each, staggered 0/80/160/240 ms (ends at 640 ms). Total under 800 ms.
+   (The site-v05 hero graphic was replaced by the photo in site-v06.) */
 @media (prefers-reduced-motion: no-preference) {
   .hero-anim {
     animation: fade-up 400ms var(--ease) both;
@@ -972,3 +975,237 @@ main:focus { outline: none; }
   .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hero-anim, .draw, .node-in { animation: none !important; }
 }
+
+/* 13. site-v06 redesign ---------------------------------------------------
+   Layout patterns from the owner's reference (brief:
+   03-STRATEGY/2026-12-07_redesign-brief_reference-layout_v01.md), in the
+   Naires palette. Rounded corners (12 px cards/images, pill buttons) replace
+   the Gate 2 0-4 px rule at the owner's instruction. */
+:root {
+  --radius-card: 12px;
+  --hero-text-w: min(560px, 46vw);
+}
+
+/* Pill buttons everywhere */
+.btn { border-radius: 999px; }
+.btn-accent { background: var(--teal-light); color: var(--navy); }          /* navy on teal-light 8.28:1 */
+.btn-accent:hover,
+.btn-accent:focus-visible { background: var(--white); color: var(--navy); }
+.btn-accent svg { transition: transform 200ms var(--ease); }
+.btn-accent:hover svg,
+.btn-accent:focus-visible svg { transform: translateX(2px); }
+
+/* Utility bar */
+.utility-bar { background: var(--navy); color: var(--white); font-size: 0.875rem; }
+.utility-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s3);
+}
+.utility-tagline { margin: 0; font-family: var(--font-heading); font-weight: 600; letter-spacing: 0.02em; }
+.utility-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 44px;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+.utility-phone svg { width: 18px; height: 18px; color: var(--teal-light); }
+.utility-phone:hover { text-decoration: underline; }
+@media (max-width: 399.98px) {
+  .utility-tagline { display: none; }
+  .utility-inner { justify-content: flex-end; }
+}
+
+/* Chips (section labels and the "Three services" card) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  margin: 0 0 var(--s2);
+  border-radius: 999px;
+  background: var(--teal-tint);
+  color: var(--teal-text);                  /* 5.18:1 on teal-tint */
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.section-head h2 { max-width: 24ch; }
+
+/* Call block: icon circle, "Call us", number (one tel: link) */
+.call-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  text-decoration: none;
+}
+.call-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal);                  /* graphic: white icon 3.54:1, circle vs navy 4.13:1 */
+  color: var(--white);
+}
+.call-icon svg { width: 22px; height: 22px; }
+.call-text { display: flex; flex-direction: column; line-height: 1.25; }
+.call-label { font-size: 0.875rem; font-weight: 600; }
+.call-number { font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; }
+.call-block:hover .call-number { text-decoration: underline; text-underline-offset: 0.18em; }
+.call-block--on-navy .call-label { color: var(--teal-light); }
+.call-block--on-navy .call-number { color: var(--white); }
+.call-block--light .call-label { color: var(--text-muted); }
+.call-block--light .call-number { color: var(--navy); }
+
+/* Home hero: full-bleed photo, navy text side */
+.hero--photo {
+  position: relative;
+  padding: 0;
+  background: var(--navy-deep);
+  color: var(--white);
+  overflow: hidden;
+}
+.hero--photo .hero-inner { position: relative; z-index: 1; padding-block: var(--s6); }
+.hero--photo h1 {
+  max-width: none;
+  color: var(--white);
+  font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem);
+}
+.hero-accent { color: var(--teal-light); }   /* 8.28:1 on navy */
+.hero--photo .lead { color: var(--white); max-width: 52ch; }
+.hero--photo .actions { gap: var(--s3) var(--s4); }
+.hero-photo img { display: block; width: 100%; height: auto; }
+@media (min-width: 1024px) {
+  .hero--photo {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 44vw, 720px);
+  }
+  .hero--photo .hero-inner { padding-block: var(--s7); }
+  .hero--photo .hero-text { max-width: var(--hero-text-w); }
+  .hero-photo { position: absolute; inset: 0; }
+  .hero-photo picture,
+  .hero-photo img { width: 100%; height: 100%; }
+  .hero-photo img { object-fit: cover; object-position: right center; }
+  /* Overlay: navy at 78% under the whole text column, fading out to the right.
+     Measured: white text stays at or above 4.5:1 on every pixel behind it. */
+  .hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --hero-solid: calc(max(var(--margin), (100% - var(--container)) / 2) + var(--hero-text-w) + 24px);
+    background: linear-gradient(90deg,
+      rgba(21, 27, 56, 0.78) 0,
+      rgba(21, 27, 56, 0.78) var(--hero-solid),
+      rgba(21, 27, 56, 0) calc(var(--hero-solid) + 280px));
+  }
+}
+
+/* Service cards */
+.service-cards .service-item.card {
+  display: flex;
+  flex-direction: column;
+  border-top: 0;
+  padding: var(--s4) var(--s3);
+  border-radius: var(--radius-card);
+}
+.service-cards .card > .link-arrow { margin-top: auto; padding-top: var(--s2); }
+.card--light { background: var(--white); border: 1px solid var(--rule); }
+.card--tint { background: var(--teal-tint); }
+.card--tint .service-num { color: var(--teal-text); }      /* 5.18:1 on teal-tint */
+.card--navy { background: var(--navy); color: var(--white); }
+.card--navy h3,
+.card--navy p { color: var(--white); }
+.card--navy .service-num { color: var(--teal-light); }
+.card--navy .service-icon { color: var(--white); }
+.card--navy .link-arrow { color: var(--teal-light); }
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .service-cards .service-item.card { display: grid; }
+}
+
+/* Home "About" section: collage + text */
+.about-grid { display: grid; grid-template-columns: 1fr; gap: var(--s5); }
+.about-teaser .teaser-body,
+.about-teaser .teaser-media { grid-column: auto; }
+@media (min-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: center; }
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+.collage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.collage-main { grid-column: 1 / -1; height: auto !important; }
+.facts-card {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-card);
+  padding: var(--s3);
+}
+.facts-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; margin: 0 0 var(--s2); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1); }
+.chips li {
+  padding: 4px 12px;
+  border: 1px solid var(--teal-light);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (max-width: 479.98px) {
+  .collage { grid-template-columns: 1fr; }
+}
+
+/* Rounded photos elsewhere */
+.page-media img,
+.teaser-media img { border-radius: var(--radius-card); }
+
+/* Compact navy page headers (About, Services, Contact, Privacy) */
+.page-header {
+  background: var(--navy);
+  color: var(--white);
+  padding-block: var(--s5);
+}
+@media (min-width: 1024px) {
+  .page-header { padding-block: var(--s6); }
+}
+.page-header h1 { color: var(--white); margin-bottom: var(--s2); }
+.page-header .eyebrow { color: var(--teal-light); }
+.page-header .lead { color: var(--white); }
+.page-header :focus-visible { outline-color: var(--teal-light); }
+.page-header .jump-links { border-color: rgba(255, 255, 255, 0.3); }
+.page-header .jump-links li { border-color: rgba(255, 255, 255, 0.3); }
+.page-header .jump-links a { color: var(--white); }
+.page-header .jump-links a:hover { color: var(--teal-light); }
+.page-header .jump-links .num { color: var(--teal-light); }
+.page-header + .section--rule { border-top: 0; }
+.page-header + .page-media,
+.page-header + .section { margin-top: 0; }
+.page-header + .page-media { padding-top: var(--s6); }
+
+/* Contact band: rounded inner panel */
+.contact-band .btn { border-radius: 999px; }
+
+/* Privacy: policy content below the navy page header */
+.policy-body { padding-block: var(--s5) var(--s7); }
+.policy-body > .container > .notice:first-child { margin-top: 0; }
+
+/* Contact: enquiry panel rounded to match the cards */
+.form-panel { border-radius: var(--radius-card); }
